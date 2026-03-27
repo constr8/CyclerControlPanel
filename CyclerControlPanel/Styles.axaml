@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <Styles.Resources>
+                <SolidColorBrush x:Key="WindowBackgroundColor" Color="#2c2c54"/>
+                <SolidColorBrush x:Key="AlterBackgroundColor" Color="#40407a"/>
+        </Styles.Resources>
+        <Style Selector="Window">
+                <Setter Property="FontFamily" Value="Roboto" />
+                <Setter Property="Background" Value="{StaticResource WindowBackgroundColor}"/>
+        </Style>
+        
+</Styles>

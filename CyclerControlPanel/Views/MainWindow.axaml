@@ -1,0 +1,157 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CyclerControlPanel.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+        xmlns:liveChartsCore="clr-namespace:LiveChartsCore;assembly=LiveChartsCore"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+        xmlns:models="clr-namespace:CyclerControlPanel.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="CyclerControlPanel.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Focusable="True"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="CyclerControlPanel">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto *">
+        <!-- Top panel -->
+        <StackPanel Grid.Row="0"
+                    Background="{StaticResource AlterBackgroundColor}"
+                    Orientation="Horizontal"
+                    Spacing="20">
+            <!-- Port selector -->
+            <iconPacks:PackIconPhosphorIcons
+                Kind="Usb"
+                Height="30"
+                Width="30"
+                Margin="10 0 0 0"/>
+            <Label VerticalAlignment="Center"
+                   FontSize="20">
+                Порт:
+            </Label>
+            <ComboBox ItemsSource="{Binding Ports, Mode=OneWay}"
+                      SelectedItem="{Binding SelectedPort}"
+                      MinWidth="100"
+                      DropDownOpened="PortsSelector_OnDropDownOpened" />
+            <ProgressBar IsVisible="{Binding IsLoading}"
+                         Margin="0 0 0 0"
+                         IsIndeterminate="True"
+                         Width="20"
+                         Height="20"
+                         Theme="{DynamicResource ProgressRing}"
+                         Classes="Information"/>
+            <Button VerticalAlignment="Center"
+                    Command="{Binding SyncCommand}"
+                    Classes="Success"
+                    IsEnabled="{Binding SerialConnection.IsStarted}">
+                <iconPacks:PackIconPhosphorIcons Kind="ArrowsClockwise"
+                                                 Height="15"
+                                                 Width="15"/>
+            </Button>
+            <!-- Connection indicator -->
+            <Label VerticalAlignment="Center"
+                   FontSize="20"
+                   Foreground="{Binding ConnectionStatusForeground}"
+                   Content="{Binding ConnectionStatus}" />
+        </StackPanel>
+        
+        <Grid Grid.Row="1"
+              ColumnDefinitions="* Auto Auto"
+              RowDefinitions="* Auto">
+            <TabControl Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="3"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch">
+                <TabItem Header="Напряжение">
+                    <ContentControl Content="{Binding VoltagePlotVM}"/>
+                </TabItem>
+                <TabItem Header="Ток">
+                    <ContentControl Content="{Binding CurrentPlotVM}"/>
+                </TabItem>
+                <TabItem Header="Сопротивление">
+                    <ContentControl Content="{Binding ResistancePlotVM}"/>
+                </TabItem>
+                <TabItem Header="Температура">
+                    <ContentControl Content="{Binding TemperaturePlotVM}"/>
+                </TabItem>
+            </TabControl>
+            
+            <Grid Grid.Row="1"
+                  Grid.Column="0">
+                <ScrollViewer ScrollChanged="ScrollViewerReceived_OnScrollChanged"
+                              MaxHeight="200">
+                    <ItemsControl ItemsSource="{Binding ReceivedMessages}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VirtualizingStackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.DataTemplates>
+                            <DataTemplate DataType="{x:Type models:Message}">
+                                <Grid ColumnDefinitions="Auto *"
+                                      HorizontalAlignment="Stretch" Margin="0 2 0 0">
+                                    <SelectableTextBlock Grid.Column="0"
+                                                         Text="{Binding Timestamp}"
+                                                         TextAlignment="Left"/>
+                                    <SelectableTextBlock Grid.Column="1" x:Name="ReceivedTextBlock"
+                                                         TextAlignment="Left"
+                                                         TextWrapping="Wrap"
+                                                         HorizontalAlignment="Stretch"
+                                                         Text="{Binding Content}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.DataTemplates>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+            
+            <StackPanel Grid.Row="1"
+                        Grid.Column="1"
+                        Spacing="15"
+                        Margin="5">
+                <!-- <TextBox MaxWidth="200" -->
+                <!--          MinWidth="200" -->
+                <!--          TextWrapping="Wrap" -->
+                <!--          Text="{Binding InputText}"/> -->
+                <!-- <Button Content="Отправить" Command="{Binding SendMessageCommand}"/> -->
+                <TextBlock FontSize="16" Text="Целевая температура:"/>
+                <NumericUpDown HorizontalAlignment="Stretch"
+                               Minimum="0"
+                               ShowButtonSpinner="True"
+                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               Value="{Binding TargetTemperature, UpdateSourceTrigger=LostFocus}"/>
+            </StackPanel>
+            
+            <StackPanel Grid.Row="1"
+                        Grid.Column="2"
+                        Spacing="15"
+                        Margin="5">
+                <TextBlock FontSize="16" Text="Параметры PID:"/>
+                <NumericUpDown HorizontalAlignment="Stretch"
+                               Minimum="0"
+                               ShowButtonSpinner="True"
+                               InnerLeftContent="P:"
+                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               Value="{Binding PCof, UpdateSourceTrigger=LostFocus}"/>
+                <NumericUpDown HorizontalAlignment="Stretch"
+                               Minimum="0"
+                               ShowButtonSpinner="True"
+                               InnerLeftContent="I:"
+                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               Value="{Binding ICof, UpdateSourceTrigger=LostFocus}"/>
+                <NumericUpDown HorizontalAlignment="Stretch"
+                               Minimum="0"
+                               ShowButtonSpinner="True"
+                               InnerLeftContent="D:"
+                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               Value="{Binding DCof, UpdateSourceTrigger=LostFocus}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:vm="clr-namespace:CyclerControlPanel.ViewModels"
+             xmlns:phosphorIcons="https://github.com/MahApps/IconPacks.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CyclerControlPanel.Views.PlotControlView"
+             x:DataType="vm:PlotControlViewModel">
+    <Design.DataContext>
+        <vm:PlotControlViewModel/>
+    </Design.DataContext>
+    <Grid RowDefinitions="Auto *">
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10">
+            <NumericUpDown Maximum="10000"
+                           Minimum="10"
+                           MinWidth="80"
+                           ToolTip.Tip="Максимальный размер серии"
+                           FormatString="N0"
+                           ParsingNumberStyle="Integer"
+                           Value="{Binding SeriesCacheLimit}"/>
+            <Button Command="{Binding ResetZoomCommand}"
+                    ToolTip.Tip="Очистить всё">
+                <phosphorIcons:PackIconPhosphorIcons Kind="FrameCorners" 
+                                                     Width="15"/>
+            </Button>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Поддерживать в реальном времени: "
+                           VerticalAlignment="Center"/>
+                <ToggleSwitch IsChecked="{Binding KeepRealTime}"/>
+            </StackPanel>
+        </StackPanel>
+        <lvc:CartesianChart
+            Grid.Row="1"
+            Background="{StaticResource WindowBackgroundColor}"
+            Margin="5"
+            Series="{Binding Series}"
+            ZoomMode="Both"
+            XAxes="{Binding XAxes}"
+            YAxes="{Binding YAxes}"
+            LegendTextPaint="White"
+            LegendPosition="Bottom"
+            TooltipPosition="Top"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"/>
+    </Grid>
+</UserControl>
