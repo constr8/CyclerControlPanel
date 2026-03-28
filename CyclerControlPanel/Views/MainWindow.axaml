@@ -48,7 +48,7 @@
             <Button VerticalAlignment="Center"
                     Command="{Binding SyncCommand}"
                     Classes="Success"
-                    IsEnabled="{Binding SerialConnection.IsStarted}">
+                    IsEnabled="{Binding IsConnected}">
                 <iconPacks:PackIconPhosphorIcons Kind="ArrowsClockwise"
                                                  Height="15"
                                                  Width="15"/>
@@ -124,7 +124,7 @@
                 <NumericUpDown HorizontalAlignment="Stretch"
                                Minimum="0"
                                ShowButtonSpinner="True"
-                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               IsEnabled="{Binding IsConnected}"
                                Value="{Binding TargetTemperature, UpdateSourceTrigger=LostFocus}"/>
             </StackPanel>
             
@@ -137,19 +137,19 @@
                                Minimum="0"
                                ShowButtonSpinner="True"
                                InnerLeftContent="P:"
-                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               IsEnabled="{Binding IsConnected}"
                                Value="{Binding PCof, UpdateSourceTrigger=LostFocus}"/>
                 <NumericUpDown HorizontalAlignment="Stretch"
                                Minimum="0"
                                ShowButtonSpinner="True"
                                InnerLeftContent="I:"
-                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               IsEnabled="{Binding IsConnected}"
                                Value="{Binding ICof, UpdateSourceTrigger=LostFocus}"/>
                 <NumericUpDown HorizontalAlignment="Stretch"
                                Minimum="0"
                                ShowButtonSpinner="True"
                                InnerLeftContent="D:"
-                               IsEnabled="{Binding SerialConnection.IsStarted}"
+                               IsEnabled="{Binding IsConnected}"
                                Value="{Binding DCof, UpdateSourceTrigger=LostFocus}"/>
             </StackPanel>
         </Grid>

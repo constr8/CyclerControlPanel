@@ -20,8 +20,9 @@ namespace CyclerControlPanel.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    [ObservableProperty]
     private SerialConnectionService _serialConnection = new();
+    [ObservableProperty]
+    private bool _isConnected = false;
     private StreamWriter? _file;
 
     private PlotControlViewModel CreateDefaultPlotVM() => new()
@@ -58,6 +59,7 @@ public partial class MainWindowViewModel : ViewModelBase
             Dispatcher.UIThread.Invoke(() =>
             {
                 IsLoading = false;
+                IsConnected = true;
                 ConnectionStatus = "Подключено";
                 ConnectionStatusForeground = IndicatorColorEnabled;
             });
@@ -67,6 +69,7 @@ public partial class MainWindowViewModel : ViewModelBase
             _file?.Dispose();
             Dispatcher.UIThread.Invoke(() =>
             {
+                IsConnected = false;
                 ConnectionStatus = "Отключено";
                 ConnectionStatusForeground = IndicatorColorDisabled;
             });

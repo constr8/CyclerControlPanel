@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
 using System.Threading;
@@ -99,6 +100,7 @@ public class SerialConnectionService
                     {
                         DtrEnable = false,
                         RtsEnable = false,
+                        Handshake = Handshake.None,
                         BaudRate = BaudRate,
                         Encoding = Encoding.UTF8
                     };
